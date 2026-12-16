@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="images/readme/cover.webp" alt="데스크톱과 모바일에서 본 은서의 자기소개 사이트 첫 화면" width="100%">
-
 # 허은서 자기소개 사이트
 
 [사이트 열기](https://030-4aud.github.io/codyssey_mission1-1/) · [저장소](https://github.com/030-4aud/codyssey_mission1-1)
