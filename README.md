@@ -1,13 +1,8 @@
 <div align="center">
 
-<img src="images/readme/cover.webp" alt="데스크톱과 모바일에서 본 은서의 포트폴리오 첫 화면" width="100%">
+<img src="images/readme/cover.webp" alt="데스크톱과 모바일에서 본 은서의 자기소개 사이트 첫 화면" width="100%">
 
 # 허은서 자기소개 사이트
-
-![HTML5](https://img.shields.io/badge/HTML5-1C3D60?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1C3D60?style=flat-square)
-![JavaScript](https://img.shields.io/badge/JavaScript_ES6+-1C3D60?style=flat-square&logo=javascript&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-1C3D60?style=flat-square&logo=github&logoColor=white)
 
 [사이트 열기](https://030-4aud.github.io/codyssey_mission1-1/) · [저장소](https://github.com/030-4aud/codyssey_mission1-1)
 
@@ -25,9 +20,9 @@ React, jQuery, Bootstrap 같은 라이브러리 없이 만들었습니다.
 | [1. 시맨틱 태그와 구조](#1-시맨틱-태그와-구조) | [1. 프로젝트 필터링](#보너스-1-프로젝트-필터링) | [나만의 특별한 요소](#나만의-특별한-요소) |
 | [2. Flexbox와 Grid](#2-flexbox와-grid) | [2. 타이핑 효과](#보너스-2-타이핑-효과) | [폴더 구조](#폴더-구조) |
 | [3. DOM 선택과 이벤트](#3-dom-선택과-이벤트) | [3. 시스템 다크 모드 감지](#보너스-3-시스템-다크-모드-감지) | [기준값](#기준값) |
-| [4. 화살표 함수, 구조분해, map/filter](#4-화살표-함수-구조분해-할당-mapfilter) | | [실행 방법](#실행-방법) |
-| [5. fetch와 async/await](#5-fetch와-asyncawait) | | |
-| [6. 이벤트 → 상태 → DOM](#6-이벤트--상태-변경--dom-업데이트) | | [스스로 설명해 보기](#스스로-설명해-보기) |
+| [4. 화살표 함수, 구조분해, map/filter](#4-화살표-함수-구조분해-할당-mapfilter) | | [사용 기술](#사용-기술) |
+| [5. fetch와 async/await](#5-fetch와-asyncawait) | | [스스로 설명해 보기](#스스로-설명해-보기) |
+| [6. 이벤트 → 상태 → DOM](#6-이벤트--상태-변경--dom-업데이트) | | |
 
 ---
 
@@ -52,9 +47,9 @@ React, jQuery, Bootstrap 같은 라이브러리 없이 만들었습니다.
 | 태그 | 사용한 곳 | 고른 이유 |
 |---|---|---|
 | `<header>` | 맨 위 영역 | 사이트를 소개하는 머리말이라서 |
-| `<nav>` | 로고와 메뉴 | 다른 곳으로 이동하는 링크 모음이라서 |
-| `<main>` | Hero부터 연락하기까지 | 이 페이지의 핵심 내용이라서. 페이지에 하나만 둡니다 |
-| `<section>` | 소개, 기술, 프로젝트 등 | 제목을 붙일 수 있는 주제 하나라서 |
+| `<nav>` | HOME과 메뉴 | 다른 곳으로 이동하는 링크 모음이라서 |
+| `<main>` | Hero부터 CONTACT까지 | 이 페이지의 핵심 내용이라서. 페이지에 하나만 둡니다 |
+| `<section>` | ABOUT, SKILLS, PROJECTS 등 | 제목을 붙일 수 있는 주제 하나라서 |
 | `<article>` | 프로젝트 카드 | 카드 하나만 떼어 놓아도 뜻이 통해서 |
 | `<footer>` | 저작권, GitHub 링크 | 페이지를 마무리하는 정보라서 |
 | `<div>` | `.section__body`, `.cards` | 뜻 없이 **배치만** 하려고 묶은 것이라서 |
@@ -76,7 +71,7 @@ React, jQuery, Bootstrap 같은 라이브러리 없이 만들었습니다.
 
 ### 내비게이션은 Flexbox
 
-<p><img src="images/readme/flexbox.webp" alt="로고는 왼쪽, 메뉴와 버튼은 오른쪽에 놓인 내비게이션" width="100%"></p>
+<p><img src="images/readme/flexbox.webp" alt="HOME은 왼쪽, 메뉴와 버튼은 오른쪽에 놓인 내비게이션" width="100%"></p>
 
 메뉴는 한 줄이고 글자 수만큼만 자리를 차지하면 되므로 Flexbox를 골랐습니다.
 
@@ -117,7 +112,7 @@ React, jQuery, Bootstrap 같은 라이브러리 없이 만들었습니다.
 
 ### 섹션의 제목과 내용도 Grid
 
-큰 화면에서는 왼쪽 칸에 제목, 오른쪽 칸에 내용을 둡니다. 제목 칸의 너비를 CSS 변수로 정해 두어서, 소개부터 연락하기까지 모든 내용이 **같은 세로선에서 시작**합니다.
+큰 화면에서는 왼쪽 칸에 제목, 오른쪽 칸에 내용을 둡니다. 제목 칸의 너비를 CSS 변수로 정해 두어서, ABOUT부터 CONTACT까지 모든 내용이 **같은 세로선에서 시작**합니다.
 
 ```css
 /* 768px 이상에서 적용 */
@@ -459,11 +454,11 @@ const visibleProjects = getListedProjects().filter(
 
 ## 보너스 2. 타이핑 효과
 
-<p align="center"><img src="images/readme/bonus-typing.gif" alt="깜찍뽀쟉 큐티빠띠 은서의 앙냥대기가 한 글자씩 나타나는 모습" width="760"></p>
+<p align="center"><img src="images/readme/bonus-typing.gif" alt="제목 아래에 앙냥냥이 한 글자씩 나타나는 모습" width="760"></p>
 
-**목표** — Hero의 소개 문구를 타자기처럼 한 글자씩 보여 주기
+**목표** — Hero의 제목 아래 문구 "앙냥냥"을 타자기처럼 한 글자씩 보여 주기
 
-**1단계. 앞에서부터 잘라 보여 주기.** 글자를 하나씩 붙이는 대신, 완성된 문장을 1글자, 2글자, 3글자까지 잘라 보여 줍니다.
+**1단계. 앞에서부터 잘라 보여 주기.** 글자를 하나씩 붙이는 대신, 완성된 문구를 1글자(앙), 2글자(앙냥), 3글자(앙냥냥)까지 잘라 보여 줍니다. 문구를 바꿔도 글자 수에 맞춰 알아서 동작합니다.
 
 **2단계. 잠시 쉬고 반복하기.** `setTimeout`으로 0.11초 뒤에 자기 자신을 다시 부릅니다. 끝까지 쓰면 더 부르지 않고 멈춥니다.
 
