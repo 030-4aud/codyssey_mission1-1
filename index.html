@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>허은서의 포트폴리오</title>
+  <meta name="description" content="매일이 새로운 대학생 허은서의 포트폴리오입니다.">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+  <!-- Font Awesome은 GitHub, Python 로고에만 쓴다. 필요한 두 파일만 불러온다. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- defer는 HTML을 다 읽은 뒤, 적힌 순서대로 실행한다. 그래서 뒤 파일이 앞 파일의 함수를 쓸 수 있다. -->
+  <script src="js/config.js" defer></script>
+  <script src="js/state.js" defer></script>
+  <script src="js/jellyfish.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/form.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <!-- 선 아이콘 원본. 화면에는 보이지 않고, 아래에서 <use>로 불러 쓴다. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></symbol>
+    <symbol id="icon-command" viewBox="0 0 24 24"><path d="M9 9h6v6H9zM9 9H6.5A2.5 2.5 0 1 1 9 6.5zM15 9V6.5A2.5 2.5 0 1 1 17.5 9zM15 15h2.5A2.5 2.5 0 1 1 15 17.5zM9 15v2.5A2.5 2.5 0 1 1 6.5 15z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="icon-swap" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M6 18 18 6M8.5 6H18v9.5"/></symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="icon-pulse" viewBox="0 0 24 24"><path d="M2.5 12.5H7L10 5l4.5 14 2.5-6.5h4.5"/></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6M12.5 18.5H20"/></symbol>
+  </svg>
+
+  <div class="page">
+    <header class="site-header" id="site-header">
+      <nav class="nav" aria-label="주 메뉴">
+        <a class="nav__logo" href="#home">허은서</a>
+
+        <ul class="nav__menu" id="nav-menu">
+          <li><a href="#about">소개</a></li>
+          <li><a href="#skills">기술</a></li>
+          <li><a href="#projects">프로젝트</a></li>
+          <li><a href="#contact">연락</a></li>
+        </ul>
+
+        <button class="icon-button" id="theme-button" type="button" aria-label="다크 모드로 바꾸기">
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+        </button>
+        <button class="icon-button" id="tools-button" type="button" aria-label="상태 관찰과 명령어 창" aria-expanded="false" aria-controls="tools">
+          <svg class="icon" aria-hidden="true"><use href="#icon-command"></use></svg>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="menu-button__line"></span>
+          <span class="menu-button__line"></span>
+          <span class="menu-button__line"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- data-scene 값에 따라 CSS가 필름을 옆으로 밀고 글자색을 바꾼다. -->
+      <section class="hero" id="home" data-scene="day" aria-labelledby="hero-title">
+        <div class="hero__text">
+          <h1 id="hero-title">안녕하세요, <br class="desktop-break">허은서입니다!</h1>
+          <p class="typing" id="typing">
+            <span class="typing__full" id="typing-full">깜찍뽀쟉 큐티빠띠 은서의 앙냥대기</span>
+            <span class="typing__shown" id="typing-shown" aria-hidden="true"></span>
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#projects">프로젝트 보기<svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></a>
+            <a class="button" href="#contact">연락하기<svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></a>
+          </div>
+        </div>
+
+        <div class="film" id="film">
+          <div class="film__strip">
+            <img class="film__frame" src="images/scene-day.webp" width="2400" height="944" alt="흰 구름이 잔잔한 물 위에 그대로 비치는 맑은 낮 하늘">
+            <img class="film__frame" src="images/scene-dusk.webp" width="2400" height="944" alt="수평선에 해가 걸려 구름과 물이 살구색으로 물든 노을">
+            <img class="film__frame" src="images/scene-night.webp" width="1794" height="802" alt="별똥별이 떨어지는 밤하늘과 수평선에서 빛나는 불빛">
+          </div>
+          <canvas class="film__jellyfish" id="jellyfish-canvas" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="hero__scene">
+          <p class="hero__hint">하늘을 누르면 해파리가 따라가요</p>
+          <button class="button button--pill" id="scene-button" type="button">장면 넘기기<svg class="icon" aria-hidden="true"><use href="#icon-swap"></use></svg></button>
+        </div>
+      </section>
+
+      <section class="tools" id="tools" aria-label="상태 관찰과 명령어 창">
+        <div class="tool">
+          <h2 class="tool__title"><svg class="icon" aria-hidden="true"><use href="#icon-pulse"></use></svg>상태 관찰</h2>
+          <ol class="flow" id="latest-change"></ol>
+          <ol class="logs" id="state-logs"></ol>
+        </div>
+        <form class="tool" id="command-form">
+          <h2 class="tool__title"><svg class="icon" aria-hidden="true"><use href="#icon-terminal"></use></svg><label for="command-input">명령어 창</label></h2>
+          <div class="command">
+            <input id="command-input" name="command" type="text" placeholder="help · about · projects · contact · theme" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button class="button" type="submit">실행</button>
+          </div>
+          <p class="tool__result" id="command-result" role="status"></p>
+        </form>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <h2 class="section__title" id="about-title">소개</h2>
+        <div class="section__body">
+          <div class="about">
+            <!-- 사진을 바꿀 때: images/에 사진을 넣고 src와 alt를 고친 뒤, 아래 figcaption 줄을 지운다. -->
+            <figure class="profile">
+              <img class="profile__photo" src="images/profile.svg" width="750" height="600" alt="프로필 사진 자리에 그려 둔, 웃고 있는 해파리 그림">
+              <figcaption class="profile__caption">프로필 이미지 준비 중</figcaption>
+            </figure>
+            <p class="about__lead">매일이 새로운 대학생 <span class="no-wrap">허은서입니다!</span> <span class="about__face">╰( °▽° )╯</span></p>
+          </div>
+
+          <details class="story">
+            <summary>제 이야기 더 읽기<svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+            <div class="story__body">
+              <p>안녕하세요! 아직 아는 것보다 모르는 게 훨씬 많은, 그래서 매일이 새로운 대학생 허은서입니다!</p>
+              <p>이 사이트는 제가 배운 걸 잊어버리기 전에 꼭꼭 눌러 담아두는 작은 서랍장 같은 곳이에요. 잘 정리된 기술 문서라기보단, "오늘 이거 알아냈다!" 하고 신나서 적어둔 메모에 가깝답니다.</p>
+              <p>아직은 성장 중인 새싹 대학생이지만, 오늘보다 내일 조금 더 나은 사람이 될 수 있도록 꾸준히 기록하고 공부하겠습니다!</p>
+              <h3>제가 어떤 사람인지 궁금하시죠?</h3>
+              <ul>
+                <li>계획표 만드는 걸 아주 좋아합니다! 지키는 건… 노력 중입니다.</li>
+                <li>정리하는 걸 좋아해서 벨로그도 재밌게 작성할 것 같습니다!</li>
+                <li>아이디어가 떠오르면 바로 공모전이나 해커톤 신청 버튼을 누르고 있습니다. (그리고 마감 앞에서 후회합니다)</li>
+                <li>공부하다가 에러를 만나면 처음에는 <span class="no-wrap">ヽ(*。&gt;Д&lt;)o゜</span>가 되지만… 결국 해결하고 나면 <span class="no-wrap">╰(°▽°)╯</span>가 되는 편이에요.</li>
+              </ul>
+              <h3>뽀쟉뽀쟉 돌아가기</h3>
+              <p>아직 배우는 중이라 글에 틀린 부분이 있을 수 있어요. 발견하시면 문의 폼으로 살짝 알려주시면 정말 감사하겠습니다. 그렇게 같이 공부하기로 해요!</p>
+              <p>앞으로 잘 부탁드립니다! 읽어주셔서 감사합니다.</p>
+            </div>
+          </details>
+        </div>
+        <div class="decor decor--about" aria-hidden="true"></div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <h2 class="section__title" id="skills-title">기술 스택</h2>
+        <div class="section__body">
+          <ul class="skills" id="skill-list">
+            <li>
+              <button class="row row--link" type="button" data-language="JavaScript" aria-label="JavaScript, web-final 제작. JavaScript 프로젝트 보기">
+                <span class="row__icon"><span class="badge">JS</span></span>
+                <span class="row__text"><strong>JavaScript</strong><span>web-final 제작</span></span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+              </button>
+            </li>
+            <li>
+              <button class="row row--link" type="button" data-language="Python" aria-label="Python, 코디세이 미션. Python 프로젝트 보기">
+                <span class="row__icon"><i class="fa-brands fa-python" aria-hidden="true"></i></span>
+                <span class="row__text"><strong>Python</strong><span>코디세이 미션</span></span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+              </button>
+            </li>
+            <li class="row">
+              <span class="row__icon"><span class="badge">C++</span></span>
+              <span class="row__text"><strong>C++</strong><span>마감 관리 프로그램</span></span>
+            </li>
+          </ul>
+        </div>
+        <div class="decor decor--skills" aria-hidden="true"></div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 class="section__title" id="projects-title">프로젝트</h2>
+        <div class="section__body">
+          <div class="filters" id="language-filters" role="group" aria-label="언어별로 보기"></div>
+          <div class="projects" id="project-area" tabindex="-1" aria-live="polite">
+            <noscript>프로젝트를 보려면 JavaScript를 켜 주세요.</noscript>
+          </div>
+          <button class="more-button" id="more-button" type="button"></button>
+        </div>
+      </section>
+
+      <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+        <h2 class="section__title" id="contact-title">연락하기</h2>
+        <div class="section__body">
+          <!-- novalidate: 브라우저 기본 말풍선 대신 우리가 만든 에러 메시지를 보여주기 위해 끈다. -->
+          <form class="form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="name">이름</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+              <p class="field__error" id="name-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="email">이메일</label>
+              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+              <p class="field__error" id="email-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="message">메시지</label>
+              <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+              <p class="field__error" id="message-error" aria-live="polite"></p>
+            </div>
+            <div class="form__bottom">
+              <button class="button button--primary" id="submit-button" type="submit">보내기<svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></button>
+              <p class="form__status" id="form-status" role="status"></p>
+            </div>
+          </form>
+        </div>
+        <div class="decor decor--left" aria-hidden="true"></div>
+        <div class="decor decor--jellyfish" aria-hidden="true"></div>
+        <div class="decor decor--right" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 허은서</p>
+      <a href="https://github.com/030-4aud" target="_blank" rel="noopener" aria-label="허은서의 GitHub, 030-4aud"><i class="fa-brands fa-github" aria-hidden="true"></i>030-4aud</a>
+    </footer>
+  </div>
+
+  <button class="icon-button scroll-top" id="scroll-top-button" type="button" aria-label="맨 위로">
+    <svg class="icon" aria-hidden="true"><use href="#icon-up"></use></svg>
+  </button>
+</body>
+</html>
