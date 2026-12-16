@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>허은서의 포트폴리오</title>
+  <title>은서의 웹페이지</title>
   <meta name="description" content="매일이 새로운 대학생 허은서의 포트폴리오입니다.">
   <link rel="icon" href="images/favicon.png" type="image/png">
 
@@ -44,13 +44,13 @@
   <div class="page">
     <header class="site-header" id="site-header">
       <nav class="nav" aria-label="주 메뉴">
-        <a class="nav__logo" href="#home">허은서</a>
+        <a class="nav__logo" href="#home">HOME</a>
 
         <ul class="nav__menu" id="nav-menu">
-          <li><a href="#about">소개</a></li>
-          <li><a href="#skills">기술</a></li>
-          <li><a href="#projects">프로젝트</a></li>
-          <li><a href="#contact">연락</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#skills">SKILLS</a></li>
+          <li><a href="#projects">PROJECTS</a></li>
+          <li><a href="#contact">CONTACT</a></li>
         </ul>
 
         <button class="icon-button" id="theme-button" type="button" aria-label="다크 모드로 바꾸기">
@@ -72,14 +72,14 @@
       <!-- data-scene 값에 따라 CSS가 필름을 옆으로 밀고 글자색을 바꾼다. -->
       <section class="hero" id="home" data-scene="day" aria-labelledby="hero-title">
         <div class="hero__text">
-          <h1 id="hero-title">안녕하세요, <br class="desktop-break">허은서입니다!</h1>
+          <h1 id="hero-title">깜찍뽀쟉 큐티빠띠 <br class="desktop-break">은서의 앙냥대기</h1>
           <p class="typing" id="typing">
-            <span class="typing__full" id="typing-full">깜찍뽀쟉 큐티빠띠 은서의 앙냥대기</span>
+            <span class="typing__full" id="typing-full">앙냥냥</span>
             <span class="typing__shown" id="typing-shown" aria-hidden="true"></span>
           </p>
           <div class="hero__actions">
-            <a class="button button--primary" href="#projects">프로젝트 보기<svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></a>
-            <a class="button" href="#contact">연락하기<svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></a>
+            <a class="button button--primary" href="#projects">project<svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></a>
+            <a class="button" href="#contact">contact<svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></a>
           </div>
         </div>
 
@@ -115,32 +115,31 @@
       </section>
 
       <section class="section" id="about" aria-labelledby="about-title">
-        <h2 class="section__title" id="about-title">소개</h2>
+        <h2 class="section__title" id="about-title">ABOUT</h2>
         <div class="section__body">
           <div class="about">
             <!-- 사진을 바꿀 때: images/에 사진을 넣고 src와 alt를 고친 뒤, 아래 figcaption 줄을 지운다. -->
             <figure class="profile">
-              <img class="profile__photo" src="images/profile.svg" width="750" height="600" alt="프로필 사진 자리에 그려 둔, 웃고 있는 해파리 그림">
-              <figcaption class="profile__caption">프로필 이미지 준비 중</figcaption>
+              <img class="profile__photo" src="images/profile.jpg" width="750" height="600" alt="프로필 사진 자리에 그려 둔, 웃고 있는 해파리 그림">
             </figure>
-            <p class="about__lead">매일이 새로운 대학생 <span class="no-wrap">허은서입니다!</span> <span class="about__face">╰( °▽° )╯</span></p>
+            <p class="about__lead">매일이 새로운 대학생 <span class="no-wrap">은서입니다!</span> <span class="about__face">╰( °▽° )╯</span></p>
           </div>
 
           <details class="story">
-            <summary>제 이야기 더 읽기<svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+            <summary>은서 소개 더 읽기<svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
             <div class="story__body">
-              <p>안녕하세요! 아직 아는 것보다 모르는 게 훨씬 많은, 그래서 매일이 새로운 대학생 허은서입니다!</p>
-              <p>이 사이트는 제가 배운 걸 잊어버리기 전에 꼭꼭 눌러 담아두는 작은 서랍장 같은 곳이에요. 잘 정리된 기술 문서라기보단, "오늘 이거 알아냈다!" 하고 신나서 적어둔 메모에 가깝답니다.</p>
+              <p>안녕하세요! 아직 아는 것보다 모르는 게 훨씬 많은, 그래서 매일이 새로운 대학생 은서입니다!</p>
+              <p>이 사이트는 제가 배운 걸 꼭꼭 눌러 담아두는 작은 서랍장 같은 곳이에요.</p>
               <p>아직은 성장 중인 새싹 대학생이지만, 오늘보다 내일 조금 더 나은 사람이 될 수 있도록 꾸준히 기록하고 공부하겠습니다!</p>
               <h3>제가 어떤 사람인지 궁금하시죠?</h3>
               <ul>
                 <li>계획표 만드는 걸 아주 좋아합니다! 지키는 건… 노력 중입니다.</li>
-                <li>정리하는 걸 좋아해서 벨로그도 재밌게 작성할 것 같습니다!</li>
-                <li>아이디어가 떠오르면 바로 공모전이나 해커톤 신청 버튼을 누르고 있습니다. (그리고 마감 앞에서 후회합니다)</li>
-                <li>공부하다가 에러를 만나면 처음에는 <span class="no-wrap">ヽ(*。&gt;Д&lt;)o゜</span>가 되지만… 결국 해결하고 나면 <span class="no-wrap">╰(°▽°)╯</span>가 되는 편이에요.</li>
+                <li>정리하는 걸 좋아해서 사이트도 재밌게 관리할 것 같습니다!</li>
+                <li>아이디어가 떠오르면 바로 공모전이나 해커톤 신청 버튼을 누르고 있습니다.<br>(그리고 마감 앞에서 후회합니다)</li>
+                <li>공부하다가 에러를 만나면 처음에는 <span class="no-wrap">ヽ(*。&gt;Д&lt;)o゜</span>가 되지만…<br>결국 해결하고 나면 <span class="no-wrap">╰(°▽°)╯</span>가 되는 편이에요.</li>
               </ul>
               <h3>뽀쟉뽀쟉 돌아가기</h3>
-              <p>아직 배우는 중이라 글에 틀린 부분이 있을 수 있어요. 발견하시면 문의 폼으로 살짝 알려주시면 정말 감사하겠습니다. 그렇게 같이 공부하기로 해요!</p>
+              <p>아직 배우는 중이라 틀린 부분이 있을 수 있어요. 발견하시면 문의 폼으로 살짝 알려주시면 정말 감사하겠습니다. 그렇게 같이 공부하기로 해요!</p>
               <p>앞으로 잘 부탁드립니다! 읽어주셔서 감사합니다.</p>
             </div>
           </details>
@@ -149,7 +148,7 @@
       </section>
 
       <section class="section" id="skills" aria-labelledby="skills-title">
-        <h2 class="section__title" id="skills-title">기술 스택</h2>
+        <h2 class="section__title" id="skills-title">SKILLS</h2>
         <div class="section__body">
           <ul class="skills" id="skill-list">
             <li>
@@ -176,7 +175,7 @@
       </section>
 
       <section class="section" id="projects" aria-labelledby="projects-title">
-        <h2 class="section__title" id="projects-title">프로젝트</h2>
+        <h2 class="section__title" id="projects-title">PROJECTS</h2>
         <div class="section__body">
           <div class="filters" id="language-filters" role="group" aria-label="언어별로 보기"></div>
           <div class="projects" id="project-area" tabindex="-1" aria-live="polite">
@@ -187,27 +186,27 @@
       </section>
 
       <section class="section section--contact" id="contact" aria-labelledby="contact-title">
-        <h2 class="section__title" id="contact-title">연락하기</h2>
+        <h2 class="section__title" id="contact-title">CONTACT</h2>
         <div class="section__body">
           <!-- novalidate: 브라우저 기본 말풍선 대신 우리가 만든 에러 메시지를 보여주기 위해 끈다. -->
           <form class="form" id="contact-form" novalidate>
             <div class="field">
-              <label for="name">이름</label>
+              <label for="name">NAME</label>
               <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
               <p class="field__error" id="name-error" aria-live="polite"></p>
             </div>
             <div class="field">
-              <label for="email">이메일</label>
+              <label for="email">EMAIL</label>
               <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
               <p class="field__error" id="email-error" aria-live="polite"></p>
             </div>
             <div class="field">
-              <label for="message">메시지</label>
+              <label for="message">MESSAGE</label>
               <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
               <p class="field__error" id="message-error" aria-live="polite"></p>
             </div>
             <div class="form__bottom">
-              <button class="button button--primary" id="submit-button" type="submit">보내기<svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></button>
+              <button class="button button--primary" id="submit-button" type="submit">SEND<svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></button>
               <p class="form__status" id="form-status" role="status"></p>
             </div>
           </form>
@@ -219,7 +218,7 @@
     </main>
 
     <footer class="site-footer">
-      <p>&copy; 2026 허은서</p>
+      <p>&copy; 20261216 허은서</p>
       <a href="https://github.com/030-4aud" target="_blank" rel="noopener" aria-label="허은서의 GitHub, 030-4aud"><i class="fa-brands fa-github" aria-hidden="true"></i>030-4aud</a>
     </footer>
   </div>
